@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Mathematics — CBSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root {
+  --bg: #080c14;
+  --surface: #0e1420;
+  --surface2: #131b2c;
+  --border: #1e2d45;
+  --border2: #253451;
+  --text: #e8edf5;
+  --text2: #8fa3bf;
+  --text3: #4d6480;
+  --blue: #3b82f6;
+  --blue-dim: #1d4ed8;
+  --amber: #f59e0b;
+  --amber-dim: #b45309;
+  --green: #10b981;
+  --red: #ef4444;
+  --cyan: #06b6d4;
+  --violet: #8b5cf6;
+  --font: 'Outfit', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ── LAYOUT ── */
+.app { display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 280px;
+  min-height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0;
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform .3s ease;
+}
+
+.sidebar-header {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: white;
+}
+
+.logo-text {
+  font-size: 16px; font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.logo-sub { font-size: 11px; color: var(--text3); font-weight: 400; }
+
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--text3);
+  text-transform: uppercase;
+  padding: 16px 20px 8px;
+}
+
+.chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all .15s;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+.chapter-item:hover {
+  background: var(--surface2);
+  border-left-color: var(--border2);
+}
+
+.chapter-item.active {
+  background: rgba(59,130,246,.08);
+  border-left-color: var(--blue);
+}
+
+.chapter-item.active .ch-num { color: var(--blue); }
+.chapter-item.active .ch-name { color: var(--text); }
+
+.ch-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  min-width: 20px;
+  font-family: var(--mono);
+}
+
+.ch-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.ch-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  line-height: 1.3;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: 280px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ── HOME PAGE ── */
+.home-page {
+  padding: 48px 48px 80px;
+  max-width: 1200px;
+}
+
+.home-hero {
+  margin-bottom: 48px;
+}
+
+.home-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(59,130,246,.12);
+  border: 1px solid rgba(59,130,246,.25);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.home-title {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #fff 0%, #8fa3bf 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+
+.home-sub {
+  font-size: 17px;
+  color: var(--text2);
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.home-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.chapter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.chapter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--card-color, var(--blue));
+  transform: scaleX(0);
+  transition: transform .2s;
+  transform-origin: left;
+}
+
+.chapter-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.4);
+}
+
+.chapter-card:hover::before { transform: scaleX(1); }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+
+.card-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  font-family: var(--mono);
+  background: var(--surface2);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--surface2);
+  color: var(--text3);
+  font-weight: 500;
+}
+
+/* ── CHAPTER PAGE ── */
+.chapter-page {
+  display: none;
+}
+
+.chapter-page.active {
+  display: block;
+  animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:translateY(0) } }
+
+.chapter-header {
+  padding: 40px 48px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text3);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 24px;
+  transition: color .15s;
+  background: none;
+  border: none;
+}
+
+.back-btn:hover { color: var(--text); }
+
+.ch-header-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.ch-header-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.ch-header-info { flex: 1; }
+
+.ch-header-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 6px;
+}
+
+.ch-header-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.ch-header-desc {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 48px;
+  margin-top: 4px;
+}
+
+.tab-btn {
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text3);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: all .15s;
+  font-family: var(--font);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tab-btn:hover { color: var(--text2); }
+
+.tab-btn.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+.tab-icon { font-size: 16px; }
+
+/* ── TAB CONTENT ── */
+.tab-content {
+  padding: 36px 48px 80px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active {
+  display: block;
+  animation: fadeIn .25s ease;
+}
+
+/* ── PREREQUISITES ── */
+.prereq-section {
+  background: linear-gradient(135deg, rgba(245,158,11,.08) 0%, rgba(245,158,11,.03) 100%);
+  border: 1px solid rgba(245,158,11,.2);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+}
+
+.prereq-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.prereq-badge {
+  background: rgba(245,158,11,.15);
+  border: 1px solid rgba(245,158,11,.3);
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: 3px 10px;
+  border-radius: 100px;
+  text-transform: uppercase;
+}
+
+.prereq-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.prereq-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.prereq-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.prereq-dot {
+  width: 6px; height: 6px;
+  background: var(--amber);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.tip-section {
+  background: rgba(16,185,129,.05);
+  border: 1px solid rgba(16,185,129,.15);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.tip-header {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--green);
+  margin-bottom: 10px;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+
+.tip-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tip-item {
+  font-size: 14px;
+  color: var(--text2);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.tip-item::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* ── FORMULA CARDS ── */
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  margin-left: 12px;
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.flip-card {
+  perspective: 1000px;
+  height: 180px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .5s ease;
+}
+
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%; height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+}
+
+.flip-front {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flip-back {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.formula-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.formula-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.formula-display .katex-display { margin: 0; }
+
+.formula-hint {
+  font-size: 11px;
+  color: var(--text3);
+  text-align: center;
+}
+
+.back-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.back-explanation {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.back-where {
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.6;
+  font-family: var(--mono);
+}
+
+/* ── TRIG TABLE ── */
+.trig-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 28px;
+}
+
+.trig-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.trig-table th {
+  background: var(--surface2);
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border: 1px solid var(--border);
+}
+
+.trig-table td {
+  padding: 12px 16px;
+  text-align: center;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-family: var(--mono);
+}
+
+.trig-table tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+
+.trig-table td:first-child {
+  font-weight: 700;
+  color: var(--amber);
+}
+
+/* ── WORKED EXAMPLES ── */
+.example-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.example-header {
+  padding: 18px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.example-header:hover { background: var(--surface2); }
+
+.example-header-left { display: flex; align-items: flex-start; gap: 14px; }
+
+.example-num {
+  background: rgba(59,130,246,.15);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.example-question {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.expand-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.example-card.expanded .expand-btn {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  transform: rotate(45deg);
+}
+
+.example-body {
+  display: none;
+  padding: 0 24px 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.example-card.expanded .example-body { display: block; }
+
+.steps-list { list-style: none; }
+
+.step-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  animation: stepReveal .3s ease forwards;
+  opacity: 0;
+}
+
+@keyframes stepReveal {
+  from { opacity:0; transform:translateX(-8px) }
+  to { opacity:1; transform:translateX(0) }
+}
+
+.step-num {
+  width: 28px; height: 28px;
+  background: rgba(59,130,246,.12);
+  border: 1px solid rgba(59,130,246,.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-family: var(--mono);
+}
+
+.step-content { flex: 1; }
+
+.step-desc {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.step-math {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  overflow-x: auto;
+}
+
+.answer-box {
+  background: rgba(16,185,129,.08);
+  border: 1px solid rgba(16,185,129,.2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.answer-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+.answer-val {
+  font-size: 15px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── PRACTICE ── */
+.practice-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.practice-q {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.practice-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.practice-opt {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+  font-family: var(--font);
+  text-align: left;
+}
+
+.practice-opt:hover {
+  border-color: var(--blue);
+  color: var(--text);
+}
+
+.practice-opt.correct {
+  background: rgba(16,185,129,.12);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.practice-opt.wrong {
+  background: rgba(239,68,68,.1);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.hint-area { margin-top: 12px; }
+
+.hint-btn {
+  background: none;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--text3);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+.hint-text {
+  background: rgba(245,158,11,.07);
+  border: 1px solid rgba(245,158,11,.18);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--text2);
+  margin-top: 10px;
+  line-height: 1.5;
+  display: none;
+}
+
+.hint-text.shown { display: block; animation: fadeIn .2s ease; }
+
+.result-msg {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+  display: none;
+}
+
+.result-msg.correct-msg {
+  background: rgba(16,185,129,.1);
+  color: var(--green);
+  display: block;
+}
+
+.result-msg.wrong-msg {
+  background: rgba(239,68,68,.08);
+  color: var(--red);
+  display: block;
+}
+
+/* ── HAMBURGER ── */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 16px; left: 16px;
+  z-index: 200;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text);
+}
+
+/* ── SPECIAL SECTIONS ── */
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.identity-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--blue);
+}
+
+.identity-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+
+.info-callout {
+  background: rgba(139,92,246,.07);
+  border: 1px solid rgba(139,92,246,.2);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.info-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+.info-text { font-size: 14px; color: var(--text2); line-height: 1.5; }
+
+.info-text strong { color: var(--text); }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .hamburger { display: flex; }
+  .home-page { padding: 24px 24px 60px; }
+  .home-title { font-size: 32px; }
+  .chapter-header { padding: 24px 24px 0; }
+  .tabs { padding: 0 24px; overflow-x: auto; }
+  .tab-content { padding: 24px 24px 60px; }
+  .formula-grid { grid-template-columns: 1fr; }
+  .practice-options { grid-template-columns: 1fr; }
+  .chapters-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()" id="hambtn">☰</button>
+
+<div class="app">
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">∑</div>
+      <div>
+        <div class="logo-text">MathClass 10</div>
+        <div class="logo-sub">CBSE • All Chapters</div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-label">Chapters</div>
+  <div id="sidebar-chapters"></div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main" id="mainarea">
+  <!-- Home -->
+  <div id="home-page" class="home-page">
+    <div class="home-hero">
+      <div class="home-badge">📘 CBSE Class 10 Mathematics</div>
+      <h1 class="home-title">Learn Maths<br>Faster & Smarter</h1>
+      <p class="home-sub">Interactive formulas, animated derivations, worked examples with step-by-step solutions, and practice problems with smart hints.</p>
+      <div class="home-stats">
+        <div class="stat"><span class="stat-num">14</span><span class="stat-label">Chapters</span></div>
+        <div class="stat"><span class="stat-num">80+</span><span class="stat-label">Formulas</span></div>
+        <div class="stat"><span class="stat-num">60+</span><span class="stat-label">Practice Qs</span></div>
+      </div>
+    </div>
+    <div class="chapters-grid" id="home-grid"></div>
+  </div>
+  <!-- Chapter pages generated by JS -->
+  <div id="chapter-pages"></div>
+</main>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────
+// CHAPTER DATA
+// ─────────────────────────────────────────────────────
+const chapters = [
+{
+  id:1, title:"Real Numbers", icon:"∞", color:"#6366f1",
+  desc:"HCF, LCM, Euclid's algorithm, irrational numbers and decimal expansions.",
+  tags:["HCF","LCM","Primes","Irrational"],
+  prereqs:[
+    "Know what prime numbers are (2, 3, 5, 7, 11, 13...)",
+    "How to find factors and multiples of a number",
+    "Understand divisibility rules (by 2, 3, 5, etc.)",
+    "Rational numbers are in form p/q where q ≠ 0",
+    "Irrational numbers cannot be written as p/q",
+    "Difference between terminating and non-terminating decimals",
+    "Basic long division",
+  ],
+  tips:[
+    "HCF is always ≤ LCM for the same pair of numbers",
+    "If HCF(a,b)=1, then a and b are co-prime",
+    "For irrationality proof, always use 'proof by contradiction'",
+    "√p is irrational for any prime p — remember this shortcut",
+    "Decimal terminates only if denominator (in lowest terms) has factors 2 and/or 5 only",
+  ],
+  formulas:[
+    { name:"HCF × LCM Relation", f:"\\text{HCF}(a,b) \\times \\text{LCM}(a,b) = a \\times b", ex:"Only valid for TWO numbers, not three!", where:"a, b are positive integers" },
+    { name:"Euclid's Division Lemma", f:"a = bq + r,\\quad 0 \\le r < b", ex:"This is literally long division written as a formula", where:"a=dividend, b=divisor, q=quotient, r=remainder" },
+    { name:"HCF (Prime Factorisation)", f:"\\text{HCF} = \\text{Product of smallest powers of common primes}", ex:"For 12=2²×3 and 18=2×3², HCF=2¹×3¹=6", where:"" },
+    { name:"LCM (Prime Factorisation)", f:"\\text{LCM} = \\text{Product of greatest powers of all primes}", ex:"For 12=2²×3 and 18=2×3², LCM=2²×3²=36", where:"" },
+    { name:"Terminating Decimal Check", f:"\\frac{p}{q}\\text{ terminates} \\iff q = 2^m \\times 5^n", ex:"7/20 → 20=2²×5¹ → terminates. 7/14 → 14=2×7 → does NOT terminate", where:"p/q must be in its lowest terms (HCF(p,q)=1)" },
+  ],
+  examples:[
+    { q:"Find HCF and LCM of 96 and 404 using prime factorisation, then verify HCF × LCM = product.",
+      steps:[
+        { d:"Factorise 96 into primes", m:"96 = 2^5 \\times 3" },
+        { d:"Factorise 404 into primes", m:"404 = 2^2 \\times 101" },
+        { d:"HCF = product of smallest powers of COMMON primes (only 2 is common)", m:"\\text{HCF}(96, 404) = 2^2 = 4" },
+        { d:"LCM = product of greatest powers of ALL primes", m:"\\text{LCM}(96, 404) = 2^5 \\times 3 \\times 101 = 9696" },
+        { d:"Verify: HCF × LCM should equal 96 × 404", m:"4 \\times 9696 = 38784 = 96 \\times 404 \\;✓" },
+      ], ans:"HCF = 4, LCM = 9696" },
+    { q:"Prove that √2 is irrational.",
+      steps:[
+        { d:"Assume the opposite (proof by contradiction): assume √2 is rational", m:"\\sqrt{2} = \\frac{a}{b},\\text{ where a, b are integers, b≠0, HCF(a,b)=1}" },
+        { d:"Square both sides", m:"2 = \\frac{a^2}{b^2} \\implies a^2 = 2b^2" },
+        { d:"This means 2 divides a². By theorem, 2 divides a too. So write a = 2c", m:"a^2 = 4c^2 \\implies 2b^2 = 4c^2 \\implies b^2 = 2c^2" },
+        { d:"Now 2 divides b² → 2 divides b. But a and b both divisible by 2 contradicts HCF(a,b)=1!", m:"\\text{Contradiction! Our assumption was wrong.}" },
+      ], ans:"Therefore, √2 is irrational." },
+  ],
+  practice:[
+    { q:"Find LCM(306, 657) given that HCF(306, 657) = 9.", opts:["22338","22000","21000","23338"], correct:0, hint:"Use HCF × LCM = product of the two numbers", hint2:"LCM = (306 × 657) ÷ 9" },
+    { q:"Does the rational number 13/3125 have a terminating decimal expansion?", opts:["Yes, because 3125 = 5⁵","No, because 13 is prime","No, because denominator has factor other than 2 and 5","Cannot determine"], correct:0, hint:"Check if denominator (in lowest form) has only 2 and 5 as factors", hint2:"3125 = 5⁵ — only factor is 5, so it terminates!" },
+    { q:"For two numbers a and b, if HCF = 4 and LCM = 48, and a = 12, what is b?", opts:["16","12","8","24"], correct:0, hint:"Use HCF × LCM = a × b", hint2:"4 × 48 = 12 × b → b = 192 ÷ 12" },
+  ]
+},
+
+{
+  id:2, title:"Polynomials", icon:"Px", color:"#ec4899",
+  desc:"Zeroes of polynomials, relationship between zeroes and coefficients.",
+  tags:["Zeroes","Coefficients","Factoring","Degree"],
+  prereqs:[
+    "What is a polynomial and its degree",
+    "How to factorise quadratic expressions (splitting middle term)",
+    "Understanding of x-intercepts on a graph = zeroes",
+    "Algebraic identities: (a+b)², (a-b)², (a+b)(a-b)",
+    "Division algorithm for polynomials",
+  ],
+  tips:[
+    "Zeroes of a polynomial p(x) are values of x where p(x) = 0",
+    "A degree-n polynomial has AT MOST n zeroes",
+    "For quadratic ax²+bx+c: sum=−b/a, product=c/a — memorise this!",
+    "If you know one zero of a cubic, divide and reduce to quadratic to find others",
+    "Geometrically, zeroes are where the graph crosses the x-axis",
+  ],
+  formulas:[
+    { name:"Quadratic — Sum of Zeroes", f:"\\alpha + \\beta = -\\frac{b}{a}", ex:"For 2x²−5x+3, sum = −(−5)/2 = 5/2", where:"ax² + bx + c, zeroes are α and β" },
+    { name:"Quadratic — Product of Zeroes", f:"\\alpha \\cdot \\beta = \\frac{c}{a}", ex:"For 2x²−5x+3, product = 3/2", where:"ax² + bx + c, zeroes are α and β" },
+    { name:"Form a Quadratic from Zeroes", f:"x^2 - (\\alpha+\\beta)x + \\alpha\\beta = 0", ex:"If zeroes are 2 and 3, polynomial is x²−5x+6=0", where:"Standard form when leading coefficient is 1" },
+    { name:"Cubic — Sum of Zeroes", f:"\\alpha + \\beta + \\gamma = -\\frac{b}{a}", ex:"For ax³+bx²+cx+d", where:"" },
+    { name:"Cubic — Sum of Products (Pairs)", f:"\\alpha\\beta + \\beta\\gamma + \\gamma\\alpha = \\frac{c}{a}", ex:"For ax³+bx²+cx+d", where:"" },
+    { name:"Cubic — Product of Zeroes", f:"\\alpha \\cdot \\beta \\cdot \\gamma = -\\frac{d}{a}", ex:"For ax³+bx²+cx+d", where:"" },
+  ],
+  examples:[
+    { q:"Find a quadratic polynomial whose sum of zeroes is −3 and product is 2.",
+      steps:[
+        { d:"Use the standard form: x² − (sum)x + (product) = 0", m:"x^2 - (-3)x + 2 = 0" },
+        { d:"Simplify", m:"x^2 + 3x + 2 = 0" },
+        { d:"Verify by factorising: x²+3x+2 = (x+1)(x+2), zeroes are x=−1, x=−2", m:"(-1)+(-2) = -3 \\;✓ \\qquad (-1)\\times(-2) = 2\\;✓" },
+      ], ans:"p(x) = x² + 3x + 2 (or any k(x² + 3x + 2)" },
+    { q:"If α and β are zeroes of p(x) = 2x²−5x+3, find α²+β².",
+      steps:[
+        { d:"Find sum and product of zeroes", m:"\\alpha+\\beta = \\frac{5}{2}, \\quad \\alpha\\beta = \\frac{3}{2}" },
+        { d:"Use identity: α²+β² = (α+β)² − 2αβ", m:"\\alpha^2+\\beta^2 = \\left(\\frac{5}{2}\\right)^2 - 2\\cdot\\frac{3}{2}" },
+        { d:"Calculate", m:"= \\frac{25}{4} - 3 = \\frac{25-12}{4} = \\frac{13}{4}" },
+      ], ans:"α² + β² = 13/4" },
+  ],
+  practice:[
+    { q:"For the polynomial 3x²−x−4, what is the product of its zeroes?", opts:["−4/3","4/3","1/3","−1/3"], correct:0, hint:"Product of zeroes = c/a for ax²+bx+c", hint2:"c=−4, a=3, so product = −4/3" },
+    { q:"The zeroes of x²−2x−8 are:", opts:["4 and −2","−4 and 2","4 and 2","−4 and −2"], correct:0, hint:"Factorise: find two numbers that multiply to −8 and add to −2", hint2:"x²−4x+2x−8 = x(x−4)+2(x−4)" },
+    { q:"If sum of zeroes of kx²+2x+3k equals their product, find k.", opts:["−2/3","2/3","3/2","−3/2"], correct:0, hint:"Sum = −2/k, Product = 3k/k = 3. Set them equal.", hint2:"−2/k = 3 → k = −2/3" },
+  ]
+},
+
+{
+  id:3, title:"Linear Equations", icon:"xy", color:"#14b8a6",
+  desc:"Pair of linear equations in two variables — graphical & algebraic methods.",
+  tags:["Substitution","Elimination","Cross-multiplication","Consistent"],
+  prereqs:[
+    "Linear equation in one variable (ax+b=0)",
+    "Plotting points on a coordinate plane",
+    "Understanding of slope and straight lines",
+    "Basic algebraic manipulation",
+    "What 'solution' means: values that satisfy both equations",
+  ],
+  tips:[
+    "Consistent system: lines intersect (one solution) or coincide (infinite solutions)",
+    "Inconsistent system: lines are parallel (no solution)",
+    "Check consistency using a₁/a₂, b₁/b₂, c₁/c₂ ratios first!",
+    "Substitution works best when one variable has coefficient 1",
+    "Elimination works best when coefficients are equal or easily made equal",
+    "Cross-multiplication is the fastest method for clean numbers",
+  ],
+  formulas:[
+    { name:"Standard Form", f:"a_1x + b_1y + c_1 = 0 \\text{ and } a_2x + b_2y + c_2 = 0", ex:"Always bring equations to this form first", where:"" },
+    { name:"Consistent (Unique Solution)", f:"\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}", ex:"Lines intersect at exactly one point", where:"" },
+    { name:"Inconsistent (No Solution)", f:"\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\ne \\frac{c_1}{c_2}", ex:"Lines are parallel — never meet", where:"" },
+    { name:"Infinitely Many Solutions", f:"\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}", ex:"Lines are the same (coincident)", where:"" },
+    { name:"Cross-Multiplication Formula", f:"\\frac{x}{b_1c_2-b_2c_1} = \\frac{y}{c_1a_2-c_2a_1} = \\frac{1}{a_1b_2-a_2b_1}", ex:"Quick direct formula to find x and y in one step", where:"" },
+  ],
+  examples:[
+    { q:"Solve: 2x + 3y = 8 and 4x − y = 2 using elimination.",
+      steps:[
+        { d:"Multiply equation 2 by 3 to make y-coefficients equal", m:"4x - y = 2 \\;\\xrightarrow{\\times 3}\\; 12x - 3y = 6" },
+        { d:"Add both equations to eliminate y", m:"(2x+3y) + (12x-3y) = 8+6 \\implies 14x = 14" },
+        { d:"Solve for x", m:"x = 1" },
+        { d:"Substitute x=1 into equation 1: 2(1)+3y=8", m:"3y = 6 \\implies y = 2" },
+      ], ans:"x = 1, y = 2" },
+  ],
+  practice:[
+    { q:"What does the ratio condition a₁/a₂ = b₁/b₂ ≠ c₁/c₂ indicate?", opts:["No solution (parallel lines)","Unique solution","Infinite solutions","Cannot determine"], correct:0, hint:"Think about what happens geometrically when slopes are equal but lines don't coincide", hint2:"Same slope, different intercepts = parallel lines = NO solution" },
+    { q:"For the system 2x−3y=7 and 4x−6y=14, how many solutions exist?", opts:["Infinitely many","One","Zero","Two"], correct:0, hint:"Check the ratios a₁/a₂, b₁/b₂, c₁/c₂", hint2:"2/4 = −3/−6 = 7/14 = 1/2, all equal → coincident lines" },
+    { q:"Solve 3x + 2y = 12 and x − y = 1. Find x.", opts:["x=2","x=3","x=14/5","x=4"], correct:2, hint:"Use substitution: from x−y=1, get x=1+y, substitute", hint2:"3(1+y)+2y=12 → 3+5y=12 → y=9/5, x=14/5" },
+  ]
+},
+
+{
+  id:4, title:"Quadratic Equations", icon:"x²", color:"#f97316",
+  desc:"Solving quadratic equations — factorisation, completing the square, quadratic formula.",
+  tags:["Quadratic Formula","Discriminant","Factorisation","Roots"],
+  prereqs:[
+    "Factorising quadratic expressions by splitting middle term",
+    "Algebraic identities (a+b)², (a−b)²",
+    "Square roots of numbers",
+    "Zeroes of a polynomial (from Chapter 2)",
+    "Basic word problem setup skills",
+  ],
+  tips:[
+    "Always bring equation to standard form ax²+bx+c=0 FIRST",
+    "Memorise the quadratic formula cold — it's used everywhere",
+    "Discriminant D = b²−4ac tells you EVERYTHING about the roots",
+    "If D is a perfect square, you can factorise instead of using the formula",
+    "In word problems, reject negative values that don't make physical sense",
+    "Two distinct roots ↔ D > 0, Equal roots ↔ D = 0, No real roots ↔ D < 0",
+  ],
+  formulas:[
+    { name:"Standard Form", f:"ax^2 + bx + c = 0,\\quad a \\ne 0", ex:"Always check this form before solving", where:"a, b, c are real numbers" },
+    { name:"Quadratic Formula", f:"x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", ex:"The golden formula — works for ALL quadratic equations", where:"a≠0, D = b²−4ac ≥ 0 for real roots" },
+    { name:"Discriminant", f:"D = b^2 - 4ac", ex:"Calculate D FIRST before solving — saves time!", where:"" },
+    { name:"D > 0: Two Distinct Roots", f:"x = \\frac{-b+\\sqrt{D}}{2a} \\text{ and } x = \\frac{-b-\\sqrt{D}}{2a}", ex:"Two different real solutions", where:"" },
+    { name:"D = 0: Equal Roots", f:"x = -\\frac{b}{2a}\\quad\\text{(repeated)}", ex:"One solution (counted twice)", where:"" },
+    { name:"Sum & Product of Roots", f:"\\alpha+\\beta = -\\frac{b}{a}, \\quad \\alpha\\beta = \\frac{c}{a}", ex:"Quick check after solving!", where:"" },
+  ],
+  examples:[
+    { q:"Solve 2x² − 5x + 3 = 0 by factorisation.",
+      steps:[
+        { d:"Split middle term: find two numbers that multiply to 2×3=6 and add to −5", m:"\\text{Numbers: } -2 \\text{ and } -3 \\quad (-2 \\times -3 = 6, -2+(-3)=-5)" },
+        { d:"Rewrite and factorise", m:"2x^2 - 2x - 3x + 3 = 2x(x-1) - 3(x-1) = (2x-3)(x-1)" },
+        { d:"Set each factor to zero", m:"2x - 3 = 0 \\implies x = \\frac{3}{2} \\qquad x - 1 = 0 \\implies x = 1" },
+      ], ans:"x = 3/2 or x = 1" },
+    { q:"Find the nature of roots of 2x² − 4x + 3 = 0.",
+      steps:[
+        { d:"Identify a, b, c", m:"a=2,\\; b=-4,\\; c=3" },
+        { d:"Calculate discriminant D", m:"D = (-4)^2 - 4(2)(3) = 16 - 24 = -8" },
+        { d:"Interpret D", m:"D = -8 < 0 \\implies \\text{No real roots}" },
+      ], ans:"The equation has NO real roots." },
+    { q:"For equal roots, find k in kx² + 4x + 1 = 0.",
+      steps:[
+        { d:"For equal roots, discriminant D = 0", m:"b^2 - 4ac = 0" },
+        { d:"Substitute values: a=k, b=4, c=1", m:"16 - 4k = 0" },
+        { d:"Solve for k", m:"k = 4" },
+      ], ans:"k = 4" },
+  ],
+  practice:[
+    { q:"What is the discriminant of x² − 4x + 4 = 0?", opts:["0","8","−8","16"], correct:0, hint:"D = b² − 4ac with a=1, b=−4, c=4", hint2:"D = (−4)² − 4(1)(4) = 16 − 16 = 0" },
+    { q:"Solve x² − 3x − 10 = 0 by factorisation.", opts:["x=5 or x=−2","x=−5 or x=2","x=5 or x=2","x=−5 or x=−2"], correct:0, hint:"Find two numbers that multiply to −10 and add to −3", hint2:"5×(−2)=−10 and 5+(−2)=3... wait, try (x−5)(x+2)" },
+    { q:"If roots of 3x²+5x+p=0 are equal, find p.", opts:["25/12","12/25","5/3","3/5"], correct:0, hint:"For equal roots, D=0: b²−4ac=0", hint2:"25 − 12p = 0 → p = 25/12" },
+  ]
+},
+
+{
+  id:5, title:"Arithmetic Progressions", icon:"AP", color:"#84cc16",
+  desc:"nth term, sum of n terms — core formulas for sequences.",
+  tags:["nth term","Sum","Common Difference","AP"],
+  prereqs:[
+    "Understanding of sequences and patterns",
+    "Basic algebra: substitution and solving linear equations",
+    "Concept of series (adding terms of a sequence)",
+    "Comfortable with fractions and negative numbers",
+  ],
+  tips:[
+    "Always find 'a' (first term) and 'd' (common difference) FIRST",
+    "d = a₂ − a₁ = a₃ − a₂ = ... (constant difference)",
+    "Use Sₙ = n/2(a+l) when last term 'l' is known — much faster!",
+    "aₙ = Sₙ − Sₙ₋₁ (nth term = sum of n terms minus sum of n−1 terms)",
+    "The three-term AP trick: take terms as (a−d), a, (a+d) to simplify",
+    "The four-term AP trick: take terms as (a−3d), (a−d), (a+d), (a+3d)",
+  ],
+  formulas:[
+    { name:"nth Term of an AP", f:"a_n = a + (n-1)d", ex:"Most used formula — memorise it! a is first term, d is common difference", where:"a = first term, d = common difference, n = term number" },
+    { name:"Sum of n Terms (Formula 1)", f:"S_n = \\frac{n}{2}[2a + (n-1)d]", ex:"Use when you know a, d and n", where:"a = first term, d = common difference" },
+    { name:"Sum of n Terms (Formula 2)", f:"S_n = \\frac{n}{2}(a + l)", ex:"Use when last term l is known — FASTER!", where:"a = first term, l = last term (= aₙ)" },
+    { name:"Common Difference", f:"d = a_2 - a_1 = a_3 - a_2", ex:"Can be positive, negative or zero", where:"" },
+    { name:"nth Term from End", f:"a_n \\text{ from end} = l - (n-1)d", ex:"Helpful in 'find 3rd term from end' type questions", where:"l = last term" },
+  ],
+  examples:[
+    { q:"Find the 30th term of the AP: 5, 8, 11, 14, ...",
+      steps:[
+        { d:"Identify first term and common difference", m:"a = 5,\\quad d = 8-5 = 3" },
+        { d:"Use nth term formula", m:"a_n = a + (n-1)d" },
+        { d:"Substitute n=30", m:"a_{30} = 5 + (30-1)\\times3 = 5 + 87 = 92" },
+      ], ans:"30th term = 92" },
+    { q:"Find the sum of the first 22 terms of AP: 8, 3, −2, ...",
+      steps:[
+        { d:"Identify a and d", m:"a = 8,\\quad d = 3-8 = -5" },
+        { d:"Apply sum formula", m:"S_n = \\frac{n}{2}[2a + (n-1)d]" },
+        { d:"Substitute n=22", m:"S_{22} = \\frac{22}{2}[2(8) + 21(-5)] = 11[16 - 105] = 11 \\times (-89)" },
+        { d:"Calculate", m:"S_{22} = -979" },
+      ], ans:"Sum = −979" },
+  ],
+  practice:[
+    { q:"What is the 15th term of: 3, 8, 13, 18, ...?", opts:["73","72","75","70"], correct:0, hint:"a=3, d=5. Use aₙ = a + (n−1)d", hint2:"a₁₅ = 3 + 14×5 = 3 + 70 = 73" },
+    { q:"How many terms are in the AP: 3, 7, 11, ..., 407?", opts:["102","101","100","103"], correct:0, hint:"Use aₙ = a + (n−1)d, substitute aₙ=407", hint2:"407 = 3 + (n−1)×4 → 404 = 4(n−1) → n=102" },
+    { q:"Sum of first 10 terms of AP: 2, 7, 12, ... is:", opts:["245","235","255","265"], correct:0, hint:"a=2, d=5, use Sₙ = n/2[2a+(n−1)d]", hint2:"S₁₀ = 5[4+45] = 5×49 = 245" },
+  ]
+},
+
+{
+  id:6, title:"Triangles", icon:"△", color:"#0ea5e9",
+  desc:"Similarity of triangles, BPT, Pythagoras theorem and its converse.",
+  tags:["Similarity","BPT","Pythagoras","Similar Triangles"],
+  prereqs:[
+    "Types of triangles (right, equilateral, isosceles, scalene)",
+    "Properties of parallel lines and transversals",
+    "Basic ratios and proportions",
+    "Congruence of triangles (SSS, SAS, ASA, RHS)",
+    "Area of a triangle = ½ × base × height",
+  ],
+  tips:[
+    "Similar ≠ Congruent: similar means same shape, congruent means same size too",
+    "AA criterion is the easiest to prove similarity — only two angles needed",
+    "For similar triangles: corresponding sides are proportional (not equal)",
+    "Area ratio of similar triangles = (ratio of corresponding sides)²",
+    "Pythagoras converse: if c²=a²+b², the triangle IS right-angled",
+    "BPT (Thales theorem): DE∥BC in △ABC ↔ AD/DB = AE/EC",
+  ],
+  formulas:[
+    { name:"Basic Proportionality Theorem", f:"\\frac{AD}{DB} = \\frac{AE}{EC}", ex:"If DE is parallel to BC in triangle ABC, this ratio holds", where:"DE ∥ BC, D on AB, E on AC" },
+    { name:"Similarity: AA Criterion", f:"\\angle A = \\angle P \\text{ and } \\angle B = \\angle Q \\implies \\triangle ABC \\sim \\triangle PQR", ex:"Two angles equal → triangles are similar", where:"" },
+    { name:"Ratio of Similar Triangles", f:"\\frac{AB}{PQ} = \\frac{BC}{QR} = \\frac{CA}{RP}", ex:"All corresponding sides are in the same ratio", where:"△ABC ~ △PQR" },
+    { name:"Area Ratio Theorem", f:"\\frac{\\text{ar}(\\triangle ABC)}{\\text{ar}(\\triangle PQR)} = \\frac{AB^2}{PQ^2} = \\frac{BC^2}{QR^2}", ex:"Area ratio = SQUARE of side ratio!", where:"△ABC ~ △PQR" },
+    { name:"Pythagoras Theorem", f:"AC^2 = AB^2 + BC^2", ex:"Right angle is at B, hypotenuse is AC", where:"Right-angled triangle ABC, ∠B = 90°" },
+    { name:"Converse of Pythagoras", f:"\\text{If } AC^2 = AB^2 + BC^2 \\implies \\angle B = 90°", ex:"Use this to PROVE a triangle is right-angled", where:"" },
+  ],
+  examples:[
+    { q:"In △ABC, DE∥BC where D is on AB and E is on AC. If AD=2cm, DB=3cm and AE=1.5cm, find EC.",
+      steps:[
+        { d:"Apply BPT since DE∥BC", m:"\\frac{AD}{DB} = \\frac{AE}{EC}" },
+        { d:"Substitute known values", m:"\\frac{2}{3} = \\frac{1.5}{EC}" },
+        { d:"Solve for EC", m:"EC = \\frac{1.5 \\times 3}{2} = 2.25 \\text{ cm}" },
+      ], ans:"EC = 2.25 cm" },
+    { q:"A ladder 10m long reaches a window 8m above the ground. Find the distance of the foot of the ladder from the wall.",
+      steps:[
+        { d:"Draw right triangle: ladder=hypotenuse=10m, wall side=8m", m:"\\text{AC}^2 = \\text{AB}^2 + \\text{BC}^2" },
+        { d:"Substitute: 10² = 8² + BC²", m:"100 = 64 + BC^2" },
+        { d:"Solve for BC", m:"BC^2 = 36 \\implies BC = 6\\text{ m}" },
+      ], ans:"Distance from wall = 6 m" },
+  ],
+  practice:[
+    { q:"Triangles ABC and DEF are similar. If AB=6, DE=4 and area of △ABC=54 cm², find area of △DEF.", opts:["24 cm²","36 cm²","16 cm²","18 cm²"], correct:0, hint:"Area ratio = (ratio of corresponding sides)²", hint2:"Area ratio = (6/4)² = 9/4, so area of DEF = 54×4/9 = 24" },
+    { q:"In right △ABC, ∠C=90°, AC=12, BC=5. What is AB?", opts:["13","17","7","√119"], correct:0, hint:"Use Pythagoras: AB² = AC² + BC²", hint2:"AB² = 144 + 25 = 169, AB = 13" },
+    { q:"D and E divide AB and AC of △ABC such that AD/DB = AE/EC = 1/3. Then DE is:", opts:["Parallel to BC","Perpendicular to BC","Equal to BC","Half of BC"], correct:0, hint:"Equal ratios → BPT converse applies", hint2:"If AD/DB = AE/EC, then DE ∥ BC (converse of BPT)" },
+  ]
+},
+
+{
+  id:7, title:"Coordinate Geometry", icon:"xy²", color:"#a855f7",
+  desc:"Distance formula, section formula, midpoint and area of triangle.",
+  tags:["Distance","Midpoint","Section Formula","Area"],
+  prereqs:[
+    "Plotting points on XY-plane (coordinate axes)",
+    "Pythagoras theorem (used to derive distance formula)",
+    "Basic ratio and proportion",
+    "Straight line basics from earlier classes",
+    "Directed distances and signs of coordinates in 4 quadrants",
+  ],
+  tips:[
+    "Distance formula comes directly from Pythagoras — visualise a right triangle",
+    "Midpoint formula = section formula with m:n = 1:1",
+    "Area formula gives |area| — always take positive value",
+    "If area of triangle = 0, the three points are collinear",
+    "In section formula, if P divides AB externally, use (mx₂−nx₁)/(m−n)",
+    "Section formula: the larger ratio corresponds to the FARTHER point from P",
+  ],
+  formulas:[
+    { name:"Distance Formula", f:"PQ = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}", ex:"Always positive! Square root of sum of squared differences", where:"P(x₁,y₁) and Q(x₂,y₂)" },
+    { name:"Midpoint Formula", f:"M = \\left(\\frac{x_1+x_2}{2},\\; \\frac{y_1+y_2}{2}\\right)", ex:"Just average the x's and average the y's", where:"M is midpoint of PQ, P(x₁,y₁) and Q(x₂,y₂)" },
+    { name:"Section Formula (Internal Division)", f:"P = \\left(\\frac{mx_2+nx_1}{m+n},\\; \\frac{my_2+ny_1}{m+n}\\right)", ex:"P divides AB in ratio m:n internally", where:"A(x₁,y₁), B(x₂,y₂), ratio m:n" },
+    { name:"Area of Triangle", f:"\\text{Area} = \\frac{1}{2}|x_1(y_2-y_3) + x_2(y_3-y_1) + x_3(y_1-y_2)|", ex:"If area=0, points are collinear. Always take absolute value.", where:"Vertices A(x₁,y₁), B(x₂,y₂), C(x₃,y₃)" },
+    { name:"Distance from Origin", f:"OP = \\sqrt{x^2 + y^2}", ex:"Special case of distance formula with (0,0) as one point", where:"Point P(x,y)" },
+  ],
+  examples:[
+    { q:"Find the distance between A(−3, 4) and B(5, −2).",
+      steps:[
+        { d:"Apply distance formula", m:"AB = \\sqrt{(5-(-3))^2 + (-2-4)^2}" },
+        { d:"Compute each term", m:"= \\sqrt{8^2 + (-6)^2} = \\sqrt{64+36}" },
+        { d:"Simplify", m:"= \\sqrt{100} = 10" },
+      ], ans:"AB = 10 units" },
+    { q:"Find the coordinates of the point that divides (4,−3) and (8,5) in ratio 3:1 internally.",
+      steps:[
+        { d:"Apply section formula with m=3, n=1", m:"x = \\frac{3(8)+1(4)}{3+1} = \\frac{24+4}{4} = 7" },
+        { d:"Find y-coordinate", m:"y = \\frac{3(5)+1(-3)}{4} = \\frac{15-3}{4} = 3" },
+      ], ans:"P = (7, 3)" },
+  ],
+  practice:[
+    { q:"Distance between (2,3) and (5,7) is:", opts:["5","√7","√41","4"], correct:0, hint:"Use distance formula: √[(x₂−x₁)²+(y₂−y₁)²]", hint2:"√[(5−2)²+(7−3)²] = √[9+16] = √25 = 5" },
+    { q:"Midpoint of segment joining (−2,3) and (4,7) is:", opts:["(1,5)","(2,5)","(1,4)","(2,4)"], correct:0, hint:"Midpoint = average of coordinates", hint2:"x=(−2+4)/2=1, y=(3+7)/2=5" },
+    { q:"If A(1,2), B(4,y), C(x,6) are collinear and midpoint of AC is B, find x+y.", opts:["3+10=13... wait let me check: x=7, y=4, so 11","9","7","11"], correct:3, hint:"If B is midpoint of AC: (1+x)/2=4 and (2+6)/2=y", hint2:"x=7, y=4, x+y=11" },
+  ]
+},
+
+{
+  id:8, title:"Trigonometry", icon:"θ", color:"#f43f5e",
+  desc:"Trigonometric ratios, identities, complementary angles and values table.",
+  tags:["sin","cos","tan","Identities","Ratios"],
+  prereqs:[
+    "Right-angled triangles and Pythagoras theorem",
+    "Concept of angles (in degrees)",
+    "Basic ratio and fraction operations",
+    "How to read and use a triangle diagram",
+    "The meaning of 'hypotenuse', 'opposite' and 'adjacent' sides",
+  ],
+  tips:[
+    "Mnemonic for ratios: SOH-CAH-TOA (Sin=Opp/Hyp, Cos=Adj/Hyp, Tan=Opp/Adj)",
+    "sin²A + cos²A = 1 — the MASTER identity (derive others from this!)",
+    "Reciprocal relations: cosecA=1/sinA, secA=1/cosA, cotA=1/tanA",
+    "Complementary: sin(90°−A)=cosA, cos(90°−A)=sinA — they swap!",
+    "tan A = sin A / cos A (very useful in proofs)",
+    "For proofs: always convert everything to sinA and cosA first",
+  ],
+  formulas:[
+    { name:"sin A", f:"\\sin A = \\frac{\\text{Opposite}}{\\text{Hypotenuse}}", ex:"SOH: Sin = Opposite/Hypotenuse", where:"Right triangle, angle A" },
+    { name:"cos A", f:"\\cos A = \\frac{\\text{Adjacent}}{\\text{Hypotenuse}}", ex:"CAH: Cos = Adjacent/Hypotenuse", where:"" },
+    { name:"tan A", f:"\\tan A = \\frac{\\text{Opposite}}{\\text{Adjacent}} = \\frac{\\sin A}{\\cos A}", ex:"TOA: Tan = Opposite/Adjacent", where:"" },
+    { name:"Pythagorean Identity 1", f:"\\sin^2 A + \\cos^2 A = 1", ex:"MOST IMPORTANT — used in almost every proof!", where:"" },
+    { name:"Pythagorean Identity 2", f:"1 + \\tan^2 A = \\sec^2 A", ex:"Derived from identity 1 by dividing by cos²A", where:"" },
+    { name:"Pythagorean Identity 3", f:"1 + \\cot^2 A = \\csc^2 A", ex:"Derived from identity 1 by dividing by sin²A", where:"" },
+    { name:"Complementary Angles", f:"\\sin(90°-A) = \\cos A, \\quad \\cos(90°-A) = \\sin A", ex:"Also: tan(90°−A)=cotA, sec(90°−A)=cscA", where:"" },
+  ],
+  examples:[
+    { q:"Prove: (1−sin²A)/cos²A = 1",
+      steps:[
+        { d:"Use identity: 1 − sin²A = cos²A", m:"\\frac{1-\\sin^2 A}{\\cos^2 A} = \\frac{\\cos^2 A}{\\cos^2 A}" },
+        { d:"Simplify", m:"= 1 \\;\\;\\text{(RHS)} \\quad \\checkmark" },
+      ], ans:"Proved ✓" },
+    { q:"If sin A = 3/5, find all other trig ratios.",
+      steps:[
+        { d:"Draw right triangle. Opposite=3, Hypotenuse=5", m:"\\text{Adjacent} = \\sqrt{5^2 - 3^2} = \\sqrt{16} = 4" },
+        { d:"All ratios", m:"\\cos A = \\frac{4}{5},\\; \\tan A = \\frac{3}{4},\\; \\csc A = \\frac{5}{3},\\; \\sec A = \\frac{5}{4},\\; \\cot A = \\frac{4}{3}" },
+      ], ans:"cosA=4/5, tanA=3/4, cscA=5/3, secA=5/4, cotA=4/3" },
+  ],
+  practice:[
+    { q:"The value of (sin30° + cos60°) is:", opts:["1","√2/2","3/2","1/2"], correct:0, hint:"sin30°=1/2 and cos60°=1/2", hint2:"1/2 + 1/2 = 1" },
+    { q:"sin²45° + cos²45° = ?", opts:["1","√2","2","1/√2"], correct:0, hint:"This is the Pythagorean identity!", hint2:"sin²A + cos²A = 1 for ANY angle A" },
+    { q:"If tanA = 1, what is the value of A?", opts:["45°","30°","60°","90°"], correct:0, hint:"Look at the trig table for which angle has tan=1", hint2:"tan45° = 1" },
+  ],
+  trig_table: true
+},
+
+{
+  id:9, title:"Applications of Trig", icon:"⛰", color:"#10b981",
+  desc:"Heights and distances using angles of elevation and depression.",
+  tags:["Elevation","Depression","Heights","Distances"],
+  prereqs:[
+    "All six trigonometric ratios and their values",
+    "Trigonometric identities (from Chapter 8)",
+    "Right-angled triangle setup",
+    "Understanding angles — what 'angle of elevation/depression' means",
+    "Ability to draw and label a diagram from a word problem",
+  ],
+  tips:[
+    "ALWAYS draw a diagram first — this is non-negotiable!",
+    "Angle of elevation: look UP from horizontal. Angle of depression: look DOWN.",
+    "Angle of elevation = angle of depression (alternate interior angles)",
+    "Usually tan is most useful (opposite/adjacent — height/horizontal distance)",
+    "If two observers/towers involved, create two right triangles and add/subtract",
+    "Use √3 ≈ 1.732, √2 ≈ 1.414 for numerical answers",
+  ],
+  formulas:[
+    { name:"Angle of Elevation (tan)", f:"\\tan(\\theta) = \\frac{\\text{Height}}{\\text{Horizontal distance}}", ex:"Looking UP at a tower/hill from a point", where:"θ = angle of elevation" },
+    { name:"Angle of Depression (tan)", f:"\\tan(\\theta) = \\frac{\\text{Depth/Drop}}{\\text{Horizontal distance}}", ex:"Looking DOWN from a height to an object below", where:"θ = angle of depression" },
+    { name:"Height from sin", f:"\\text{Height} = \\text{(slant distance)} \\times \\sin\\theta", ex:"When slant distance (line of sight) is given", where:"" },
+    { name:"Horizontal distance from cos", f:"\\text{Horizontal} = \\text{(slant distance)} \\times \\cos\\theta", ex:"When slant distance is given", where:"" },
+  ],
+  examples:[
+    { q:"A tower is 15m high. An observer 15m away from the base sees the top. Find the angle of elevation.",
+      steps:[
+        { d:"Draw right triangle. Opposite=15m (tower), Adjacent=15m (distance)", m:"\\tan\\theta = \\frac{15}{15} = 1" },
+        { d:"Find angle where tan=1", m:"\\theta = 45°" },
+      ], ans:"Angle of elevation = 45°" },
+    { q:"From a point P, the angle of elevation of the top of a tower AB is 30°. If PB = 15√3 m, find the height AB.",
+      steps:[
+        { d:"In right triangle APB, tan30° = AB/PB", m:"\\tan 30° = \\frac{AB}{15\\sqrt{3}}" },
+        { d:"tan30° = 1/√3", m:"\\frac{1}{\\sqrt{3}} = \\frac{AB}{15\\sqrt{3}}" },
+        { d:"Solve for AB", m:"AB = \\frac{15\\sqrt{3}}{\\sqrt{3}} = 15 \\text{ m}" },
+      ], ans:"Height of tower = 15 m" },
+  ],
+  practice:[
+    { q:"A 20m tall tree casts a shadow 20m long. The angle of elevation of the sun is:", opts:["45°","30°","60°","90°"], correct:0, hint:"tan(θ) = height/shadow = 20/20 = 1", hint2:"tan45° = 1 → angle = 45°" },
+    { q:"From the top of a 7m high building, angle of depression of a car is 30°. How far is car from building?", opts:["7√3 m","7/√3 m","7 m","14 m"], correct:0, hint:"Angle of depression = angle of elevation from car to top = 30°. tan30° = 7/d", hint2:"1/√3 = 7/d → d = 7√3 m" },
+  ]
+},
+
+{
+  id:10, title:"Circles", icon:"○", color:"#06b6d4",
+  desc:"Tangents to a circle — properties, proofs and problems.",
+  tags:["Tangent","Chord","Radius","External Point"],
+  prereqs:[
+    "Parts of a circle: radius, diameter, chord, arc, sector, segment",
+    "Pythagoras theorem (used in tangent-radius problems)",
+    "Properties of congruent triangles",
+    "Angles in a semicircle = 90°",
+    "What is a tangent to a circle",
+  ],
+  tips:[
+    "Tangent ⊥ radius at the point of contact — this is used in EVERY problem!",
+    "Two tangents from an external point are EQUAL in length",
+    "The line joining external point to centre bisects the angle between the tangents",
+    "In tangent problems, always draw the radius to the point of tangency",
+    "Tangent-chord angle = inscribed angle on the other side (tangent-chord theorem)",
+    "OT² = OP² − r² where O=centre, T=point of tangency, P=external point",
+  ],
+  formulas:[
+    { name:"Tangent ⊥ Radius", f:"\\angle OTP = 90°", ex:"O = centre, T = point of tangency, P = any point on tangent", where:"Theorem 10.1" },
+    { name:"Equal Tangents from External Point", f:"PT_1 = PT_2", ex:"Always: lengths from external point to both tangent-points are equal", where:"P = external point, T₁, T₂ = points of tangency" },
+    { name:"Length of Tangent", f:"PT = \\sqrt{OP^2 - r^2}", ex:"Use Pythagoras with right angle at T", where:"P = external point, O = centre, r = radius, T = point of tangency" },
+    { name:"Tangent-Radius Right Triangle", f:"OT^2 + PT^2 = OP^2", ex:"Since OT⊥PT (right angle at T)", where:"" },
+  ],
+  examples:[
+    { q:"A point P is 13 cm from the centre of a circle of radius 5 cm. Find the length of the tangent from P.",
+      steps:[
+        { d:"Using Pythagoras in right triangle OTP (right angle at T)", m:"OT^2 + PT^2 = OP^2" },
+        { d:"Substitute: OT=5 (radius), OP=13", m:"5^2 + PT^2 = 13^2 \\implies 25 + PT^2 = 169" },
+        { d:"Solve", m:"PT^2 = 144 \\implies PT = 12 \\text{ cm}" },
+      ], ans:"Length of tangent = 12 cm" },
+  ],
+  practice:[
+    { q:"From a point Q, the length of the tangent to a circle is 24cm and the distance from Q to centre is 25cm. Find radius.", opts:["7 cm","7.5 cm","6 cm","8 cm"], correct:0, hint:"Use r² + tangent² = distance²", hint2:"r² + 576 = 625 → r² = 49 → r = 7" },
+    { q:"Two tangents PA and PB from external point P. If ∠APB = 80°, then ∠AOB = ?", opts:["100°","80°","160°","120°"], correct:0, hint:"∠OAP = ∠OBP = 90°. Sum of angles in quadrilateral OAPB = 360°", hint2:"90+90+80+∠AOB=360 → ∠AOB=100°" },
+    { q:"If tangents PA and PB from P have PA = 6 cm, what is PB?", opts:["6 cm","3 cm","12 cm","Depends on angle"], correct:0, hint:"Equal tangents theorem!", hint2:"Tangents from same external point are always equal" },
+  ]
+},
+
+{
+  id:11, title:"Areas Related to Circles", icon:"π", color:"#f59e0b",
+  desc:"Area and perimeter of sectors, segments and combinations.",
+  tags:["Sector","Segment","Arc Length","Area"],
+  prereqs:[
+    "Area and circumference of a circle: πr², 2πr",
+    "Angles in a circle (central angle, degree)",
+    "Area of a triangle (½ × base × height)",
+    "Concept of sector and segment",
+    "Simple fractions with π",
+  ],
+  tips:[
+    "Sector is the 'pizza slice' — area = (θ/360)πr²",
+    "Arc length = (θ/360) × 2πr — same fraction of full circumference",
+    "Segment = Sector − Triangle (for minor segment)",
+    "Use π = 22/7 when radius is a multiple of 7, else use 3.14",
+    "For 30°, 60°, 90° triangles, use exact values: sin30°=1/2, sin60°=√3/2",
+    "Major sector + Minor sector = Full circle (πr²)",
+  ],
+  formulas:[
+    { name:"Area of Circle", f:"A = \\pi r^2", ex:"Full circle — remember this for subtraction problems", where:"r = radius" },
+    { name:"Circumference of Circle", f:"C = 2\\pi r", ex:"Also called perimeter of circle", where:"r = radius" },
+    { name:"Length of Arc (sector)", f:"l = \\frac{\\theta}{360°} \\times 2\\pi r", ex:"Arc length is proportional to angle", where:"θ = central angle in degrees" },
+    { name:"Area of Sector", f:"A_{\\text{sector}} = \\frac{\\theta}{360°} \\times \\pi r^2", ex:"Most used formula in this chapter!", where:"θ = central angle, r = radius" },
+    { name:"Area of Minor Segment", f:"A_{\\text{segment}} = A_{\\text{sector}} - A_{\\triangle}", ex:"Segment = Sector − Triangle", where:"△ is the triangle formed by the two radii and the chord" },
+    { name:"Area of Triangle (in segment)", f:"A_{\\triangle OAB} = \\frac{1}{2}r^2 \\sin\\theta", ex:"Uses trig formula for area — very useful!", where:"O=centre, A,B on circle, ∠AOB=θ" },
+  ],
+  examples:[
+    { q:"Find the area of a sector of radius 7 cm with angle 90°. (π = 22/7)",
+      steps:[
+        { d:"Apply sector area formula", m:"A = \\frac{\\theta}{360°} \\times \\pi r^2" },
+        { d:"Substitute values", m:"A = \\frac{90}{360} \\times \\frac{22}{7} \\times 7^2 = \\frac{1}{4} \\times \\frac{22}{7} \\times 49" },
+        { d:"Calculate", m:"A = \\frac{1}{4} \\times 154 = 38.5 \\text{ cm}^2" },
+      ], ans:"Area of sector = 38.5 cm²" },
+  ],
+  practice:[
+    { q:"Area of sector of angle 90° in a circle of radius 14 cm is: (π=22/7)", opts:["154 cm²","77 cm²","308 cm²","616 cm²"], correct:0, hint:"Area = (θ/360) × πr²", hint2:"(90/360) × (22/7) × 196 = (1/4) × 616 = 154" },
+    { q:"Length of arc of a sector with r=10cm and θ=60° is: (π=3.14)", opts:["10.47 cm","20.94 cm","31.4 cm","5.24 cm"], correct:0, hint:"l = (θ/360) × 2πr", hint2:"(60/360) × 2 × 3.14 × 10 = (1/6) × 62.8 ≈ 10.47" },
+    { q:"The area of the minor segment of a circle with r=21cm and central angle=60° is: (π=22/7)", opts:["40.27 cm² (approx)","80.5 cm²","120 cm²","60 cm²"], correct:0, hint:"Segment = Sector − Triangle. For 60°, triangle is equilateral!", hint2:"Sector = (60/360)×(22/7)×441 = 231 cm². Triangle = (√3/4)×21² ≈ 190.74 cm². Segment ≈ 40.27 cm²" },
+  ]
+},
+
+{
+  id:12, title:"Surface Areas & Volumes", icon:"3D", color:"#8b5cf6",
+  desc:"Surface area and volume of combinations of 3D solids.",
+  tags:["Cylinder","Cone","Sphere","Hemisphere","TSA","Volume"],
+  prereqs:[
+    "Formulas for cube, cuboid (class 8)",
+    "Understanding of curved vs flat surfaces",
+    "π and how to use it in calculations",
+    "Concept of 'slant height' for a cone",
+    "Converting units (cm to m, etc.)",
+  ],
+  tips:[
+    "Always identify which surfaces are EXPOSED (not hidden) for TSA questions",
+    "When solids are joined, subtract the joined circular areas from TSA",
+    "Slant height l = √(r² + h²) — derive it from Pythagoras!",
+    "Hemisphere: CSA = 2πr², TSA = 3πr², Volume = (2/3)πr³",
+    "Sphere: SA = 4πr² (same as 4 times area of great circle)",
+    "For volume of frustum: V = (πh/3)(R² + r² + Rr)",
+  ],
+  formulas:[
+    { name:"Cylinder", f:"\\text{CSA} = 2\\pi rh,\\quad \\text{TSA} = 2\\pi r(r+h),\\quad V = \\pi r^2h", ex:"CSA = lateral surface only; TSA includes top and bottom circles", where:"r = radius, h = height" },
+    { name:"Cone — Slant Height", f:"l = \\sqrt{r^2 + h^2}", ex:"MUST calculate l first for cone surface area!", where:"r = base radius, h = vertical height" },
+    { name:"Cone", f:"\\text{CSA} = \\pi rl,\\quad \\text{TSA} = \\pi r(r+l),\\quad V = \\frac{1}{3}\\pi r^2h", ex:"Volume of cone = (1/3) of cylinder with same r and h", where:"r = base radius, l = slant height, h = height" },
+    { name:"Sphere", f:"\\text{SA} = 4\\pi r^2,\\quad V = \\frac{4}{3}\\pi r^3", ex:"Surface area = 4 circles of radius r", where:"r = radius" },
+    { name:"Hemisphere", f:"\\text{CSA} = 2\\pi r^2,\\quad \\text{TSA} = 3\\pi r^2,\\quad V = \\frac{2}{3}\\pi r^3", ex:"Half a sphere — TSA includes the flat circular base", where:"r = radius" },
+    { name:"Frustum of Cone", f:"V = \\frac{\\pi h}{3}(R^2 + r^2 + Rr)", ex:"Frustum = cone with top cut off", where:"R = bottom radius, r = top radius, h = height" },
+  ],
+  examples:[
+    { q:"A solid toy is in the form of a hemisphere surmounted by a right circular cone. Height of cone = 2cm, diameter = 4cm. Find TSA.",
+      steps:[
+        { d:"Identify dimensions. r = 2cm, h_cone = 2cm", m:"r = 2,\\quad h = 2" },
+        { d:"Find slant height of cone", m:"l = \\sqrt{r^2+h^2} = \\sqrt{4+4} = 2\\sqrt{2} \\text{ cm}" },
+        { d:"TSA = CSA of hemisphere + CSA of cone (no flat circles — they're joined/internal)", m:"\\text{TSA} = 2\\pi r^2 + \\pi r l = \\pi r(2r + l)" },
+        { d:"Calculate", m:"= \\pi \\times 2 \\times (4 + 2\\sqrt{2}) = 2\\pi(4+2\\sqrt{2}) \\approx 36.4 \\text{ cm}^2" },
+      ], ans:"TSA ≈ 36.4 cm²" },
+  ],
+  practice:[
+    { q:"Curved surface area of a cylinder with r=7cm, h=10cm is: (π=22/7)", opts:["440 cm²","154 cm²","880 cm²","308 cm²"], correct:0, hint:"CSA = 2πrh", hint2:"2 × (22/7) × 7 × 10 = 2 × 22 × 10 = 440 cm²" },
+    { q:"Volume of a cone with r=3cm, h=4cm is: (π=22/7)", opts:["37.71 cm³","12.57 cm³","56.57 cm³","113.14 cm³"], correct:0, hint:"V = (1/3)πr²h", hint2:"(1/3) × (22/7) × 9 × 4 = (1/3) × (22/7) × 36 ≈ 37.71" },
+    { q:"Total surface area of a hemisphere with r=7cm is: (π=22/7)", opts:["462 cm²","308 cm²","154 cm²","924 cm²"], correct:0, hint:"TSA of hemisphere = 3πr²", hint2:"3 × (22/7) × 49 = 3 × 154 = 462 cm²" },
+  ]
+},
+
+{
+  id:13, title:"Statistics", icon:"x̄", color:"#06b6d4",
+  desc:"Mean, median and mode for grouped data.",
+  tags:["Mean","Median","Mode","Grouped Data","Ogive"],
+  prereqs:[
+    "Mean, median, mode for ungrouped data (Class 9)",
+    "Reading frequency tables and histograms",
+    "Class intervals and class marks (midpoints)",
+    "Cumulative frequency and ogive basics",
+    "Basic arithmetic (weighted averages)",
+  ],
+  tips:[
+    "Class mark (xᵢ) = (lower limit + upper limit) / 2",
+    "Always calculate Σfᵢ first — it should equal total number of observations (n)",
+    "For assumed mean method: choose 'a' as the central/middle class mark",
+    "Median class = class where cumulative frequency FIRST exceeds n/2",
+    "Modal class = class with HIGHEST frequency",
+    "Ogive is useful to find median graphically — locate n/2 on y-axis",
+  ],
+  formulas:[
+    { name:"Mean — Direct Method", f:"\\bar{x} = \\frac{\\sum f_i x_i}{\\sum f_i}", ex:"Multiply each class mark by its frequency, add, divide by total frequency", where:"fᵢ = frequency, xᵢ = class mark" },
+    { name:"Mean — Assumed Mean Method", f:"\\bar{x} = a + \\frac{\\sum f_i d_i}{\\sum f_i},\\quad d_i = x_i - a", ex:"Reduces calculation when class marks are large numbers", where:"a = assumed mean (usually middle class mark)" },
+    { name:"Mean — Step Deviation Method", f:"\\bar{x} = a + \\left(\\frac{\\sum f_i u_i}{\\sum f_i}\\right) \\times h,\\quad u_i = \\frac{x_i - a}{h}", ex:"Easiest when class width h is constant — reduces to simple integers", where:"h = class width (size)" },
+    { name:"Median", f:"\\text{Median} = l + \\left(\\frac{\\frac{n}{2} - cf}{f}\\right) \\times h", ex:"Find median class first (where cf ≥ n/2), then apply formula", where:"l=lower boundary of median class, cf=cumulative freq before median class, f=freq of median class, h=class width" },
+    { name:"Mode", f:"\\text{Mode} = l + \\left(\\frac{f_1 - f_0}{2f_1 - f_0 - f_2}\\right) \\times h", ex:"Modal class has highest frequency f₁. f₀ and f₂ are frequencies before and after.", where:"l=lower boundary of modal class, f₁=modal class freq, f₀=preceding class freq, f₂=succeeding class freq" },
+    { name:"Empirical Relation", f:"3 \\times \\text{Median} = \\text{Mode} + 2 \\times \\text{Mean}", ex:"Quick check OR to find one measure if two are known!", where:"" },
+  ],
+  examples:[
+    { q:"Find the mean of: Classes 0−10, 10−20, 20−30, 30−40, 40−50 with freq 5, 10, 15, 12, 8.",
+      steps:[
+        { d:"Find class marks and Σfᵢxᵢ", m:"x_i: 5, 15, 25, 35, 45 \\quad f_i: 5, 10, 15, 12, 8" },
+        { d:"Calculate fᵢxᵢ for each class", m:"25 + 150 + 375 + 420 + 360 = 1330" },
+        { d:"Σfᵢ = 5+10+15+12+8 = 50", m:"\\bar{x} = \\frac{1330}{50} = 26.6" },
+      ], ans:"Mean = 26.6" },
+  ],
+  practice:[
+    { q:"In the formula for median, 'cf' stands for:", opts:["Cumulative frequency BEFORE median class","Cumulative frequency of median class","Class frequency","None of these"], correct:0, hint:"This is key to applying the formula correctly", hint2:"cf = sum of all frequencies BEFORE the median class" },
+    { q:"The empirical relation between mean, median and mode is:", opts:["Mode = 3 Median − 2 Mean","Mode = 2 Median − 3 Mean","Mean = 3 Median − 2 Mode","Mode = Mean + Median"], correct:0, hint:"One of the most quoted formulas in statistics", hint2:"Mode + 2 Mean = 3 Median → Mode = 3 Median − 2 Mean" },
+    { q:"If mean = 35 and mode = 26, find median using empirical relation.", opts:["32","30","34","28"], correct:0, hint:"3 Median = Mode + 2 Mean", hint2:"3 Median = 26 + 70 = 96 → Median = 32" },
+  ]
+},
+
+{
+  id:14, title:"Probability", icon:"P", color:"#ef4444",
+  desc:"Theoretical probability, complementary events and simple experiments.",
+  tags:["P(E)","Complementary","Outcomes","Sample Space"],
+  prereqs:[
+    "Basic counting (how many ways can something happen)",
+    "Fractions and percentages",
+    "Empirical probability from Class 9 (relative frequency)",
+    "What is a 'random experiment' and 'outcome'",
+    "Understanding of 'favourable' outcomes vs 'total' outcomes",
+  ],
+  tips:[
+    "P(E) is always between 0 and 1: 0 ≤ P(E) ≤ 1",
+    "P(impossible event) = 0, P(certain event) = 1",
+    "Sum of all mutually exclusive probabilities = 1",
+    "P(not E) = 1 − P(E) — complementary events! Super useful shortcut.",
+    "For a fair coin: P(H) = P(T) = 1/2",
+    "For a fair die: P(any number) = 1/6",
+    "List all possible outcomes systematically (sample space) before calculating",
+  ],
+  formulas:[
+    { name:"Probability of an Event", f:"P(E) = \\frac{\\text{Number of favourable outcomes}}{\\text{Total number of possible outcomes}}", ex:"All outcomes must be equally likely!", where:"n(E) = favourable outcomes, n(S) = sample space" },
+    { name:"Range of Probability", f:"0 \\le P(E) \\le 1", ex:"Can never be negative or more than 1 — if you get this, you made an error!", where:"" },
+    { name:"Complementary Event", f:"P(\\bar{E}) = 1 - P(E)", ex:"P(not getting a 6) = 1 − P(6) = 1 − 1/6 = 5/6", where:"Ē = complement of E (E does NOT happen)" },
+    { name:"Sum of All Outcomes", f:"\\sum P(E_i) = 1", ex:"All probabilities must add to 1 — great way to verify!", where:"E₁, E₂,... are all mutually exclusive, exhaustive events" },
+    { name:"Odds in Favour", f:"\\text{Odds} = \\frac{P(E)}{1-P(E)}", ex:"Not on exam usually, but useful conceptually", where:"" },
+  ],
+  examples:[
+    { q:"A bag has 3 red, 4 blue and 2 green balls. Find P(blue), P(not red).",
+      steps:[
+        { d:"Total balls = 3+4+2 = 9", m:"n(S) = 9" },
+        { d:"P(blue) = favourable/total", m:"P(\\text{blue}) = \\frac{4}{9}" },
+        { d:"P(not red) = 1 − P(red)", m:"P(\\text{red}) = \\frac{3}{9} = \\frac{1}{3} \\quad\\implies\\quad P(\\text{not red}) = 1-\\frac{1}{3} = \\frac{2}{3}" },
+      ], ans:"P(blue) = 4/9, P(not red) = 2/3" },
+    { q:"Two coins are tossed. Find P(exactly one head).",
+      steps:[
+        { d:"List all outcomes", m:"S = \\{HH, HT, TH, TT\\}, \\quad n(S) = 4" },
+        { d:"Exactly one head: HT and TH", m:"n(E) = 2" },
+        { d:"Calculate probability", m:"P(E) = \\frac{2}{4} = \\frac{1}{2}" },
+      ], ans:"P(exactly one head) = 1/2" },
+  ],
+  practice:[
+    { q:"A die is rolled. P(prime number) = ?", opts:["1/2","1/3","2/3","1/6"], correct:0, hint:"List prime numbers on a die: 2, 3, 5", hint2:"3 primes out of 6 total: P = 3/6 = 1/2" },
+    { q:"P(E) = 0.35. What is P(not E)?", opts:["0.65","0.35","0.70","0.30"], correct:0, hint:"Complementary event: P(Ē) = 1 − P(E)", hint2:"1 − 0.35 = 0.65" },
+    { q:"From a pack of 52 cards, P(king) = ?", opts:["1/13","1/52","4/52 = 1/13 ✓","1/4"], correct:0, hint:"How many kings are there in 52 cards?", hint2:"4 kings (one per suit) ÷ 52 = 1/13" },
+  ]
+},
+]; // end chapters array
+
+// ─────────────────────────────────────────────────────
+// TRIG VALUES TABLE
+// ─────────────────────────────────────────────────────
+const trigTable = [
+  {r:"sin A", v:["0","1/2","1/√2","√3/2","1"]},
+  {r:"cos A", v:["1","√3/2","1/√2","1/2","0"]},
+  {r:"tan A", v:["0","1/√3","1","√3","undefined"]},
+  {r:"cosec A", v:["undefined","2","√2","2/√3","1"]},
+  {r:"sec A", v:["1","2/√3","√2","2","undefined"]},
+  {r:"cot A", v:["undefined","√3","1","1/√3","0"]},
+];
+
+// ─────────────────────────────────────────────────────
+// CHAPTER COLORS
+// ─────────────────────────────────────────────────────
+const chapterColors = chapters.map(c=>c.color);
+
+// ─────────────────────────────────────────────────────
+// RENDER SIDEBAR
+// ─────────────────────────────────────────────────────
+function renderSidebar() {
+  const el = document.getElementById('sidebar-chapters');
+  el.innerHTML = chapters.map((ch,i)=>`
+    <div class="chapter-item" id="sb-${ch.id}" onclick="openChapter(${ch.id})">
+      <span class="ch-num">${String(ch.id).padStart(2,'0')}</span>
+      <div class="ch-icon" style="background:${ch.color}22">${ch.icon}</div>
+      <span class="ch-name">${ch.title}</span>
+    </div>
+  `).join('');
+}
+
+// ─────────────────────────────────────────────────────
+// RENDER HOME GRID
+// ─────────────────────────────────────────────────────
+function renderHome() {
+  const grid = document.getElementById('home-grid');
+  grid.innerHTML = chapters.map(ch=>`
+    <div class="chapter-card" style="--card-color:${ch.color}" onclick="openChapter(${ch.id})">
+      <div class="card-top">
+        <div class="card-icon" style="background:${ch.color}22;font-size:22px">${ch.icon}</div>
+        <span class="card-num">CH ${String(ch.id).padStart(2,'0')}</span>
+      </div>
+      <div class="card-title">${ch.title}</div>
+      <div class="card-desc">${ch.desc}</div>
+      <div class="card-tags">${ch.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+// ─────────────────────────────────────────────────────
+// RENDER ALL CHAPTER PAGES
+// ─────────────────────────────────────────────────────
+function renderChapters() {
+  const container = document.getElementById('chapter-pages');
+  container.innerHTML = chapters.map(ch => buildChapterPage(ch)).join('');
+}
+
+function buildChapterPage(ch) {
+  return `
+<div class="chapter-page" id="chapter-${ch.id}">
+  <div class="chapter-header">
+    <button class="back-btn" onclick="goHome()">← All Chapters</button>
+    <div class="ch-header-top">
+      <div class="ch-header-icon" style="background:${ch.color}22;font-size:28px">${ch.icon}</div>
+      <div class="ch-header-info">
+        <div class="ch-header-label">Chapter ${ch.id}</div>
+        <div class="ch-header-title">${ch.title}</div>
+        <div class="ch-header-desc">${ch.desc}</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(${ch.id},'prereq',this)"><span class="tab-icon">🔑</span> Prerequisites</button>
+      <button class="tab-btn" onclick="switchTab(${ch.id},'formulas',this)"><span class="tab-icon">📐</span> Formulas</button>
+      <button class="tab-btn" onclick="switchTab(${ch.id},'examples',this)"><span class="tab-icon">✏️</span> Worked Examples</button>
+      <button class="tab-btn" onclick="switchTab(${ch.id},'practice',this)"><span class="tab-icon">🎯</span> Practice</button>
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <!-- PREREQUISITES TAB -->
+    <div class="tab-panel active" id="tab-${ch.id}-prereq">
+      <div class="prereq-section">
+        <div class="prereq-header">
+          <span class="prereq-badge">Before You Begin</span>
+          <span class="prereq-title">What you need to know</span>
+        </div>
+        <ul class="prereq-list">
+          ${ch.prereqs.map(p=>`<li class="prereq-item"><span class="prereq-dot"></span>${p}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="tip-section">
+        <div class="tip-header">💡 Smart Tips to Remember</div>
+        <ul class="tip-list">
+          ${ch.tips.map(t=>`<li class="tip-item">${t}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="info-callout">
+        <span class="info-icon">🎯</span>
+        <span class="info-text">Go through the <strong>Prerequisites</strong> first. If any point feels unfamiliar, review it before moving on to formulas. This is what separates students who struggle from those who don't!</span>
+      </div>
+    </div>
+
+    <!-- FORMULAS TAB -->
+    <div class="tab-panel" id="tab-${ch.id}-formulas">
+      <div class="section-title">Key Formulas — click card to flip</div>
+      <div class="formula-grid">
+        ${ch.formulas.map((f,i)=>`
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="formula-name">${f.name}</div>
+                <div class="formula-display">$$${f.f}$$</div>
+                <div class="formula-hint">👆 Click to see explanation</div>
+              </div>
+              <div class="flip-back">
+                <div class="back-label">📖 Explanation</div>
+                <div class="back-explanation">${f.ex}</div>
+                ${f.where ? `<div class="back-where">where: ${f.where}</div>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      ${ch.trig_table ? buildTrigTable() : ''}
+    </div>
+
+    <!-- EXAMPLES TAB -->
+    <div class="tab-panel" id="tab-${ch.id}-examples">
+      <div class="section-title">Worked Examples</div>
+      ${ch.examples.map((ex,i)=>buildExample(ch.id, ex, i+1)).join('')}
+    </div>
+
+    <!-- PRACTICE TAB -->
+    <div class="tab-panel" id="tab-${ch.id}-practice">
+      <div class="section-title">Practice Problems</div>
+      ${ch.practice.map((p,i)=>buildPractice(ch.id, p, i+1)).join('')}
+    </div>
+  </div>
+</div>
+`;
+}
+
+function buildTrigTable() {
+  return `
+    <div class="section-title" style="margin-top:16px">Values Table</div>
+    <div class="trig-table-wrap">
+      <table class="trig-table">
+        <thead>
+          <tr>
+            <th>Ratio \\ Angle</th>
+            <th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${trigTable.map(row=>`
+            <tr>
+              <td style="color:var(--blue);font-weight:700">${row.r}</td>
+              ${row.v.map(v=>`<td>${v}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function buildExample(cid, ex, num) {
+  const steps = ex.steps.map((s,i)=>`
+    <li class="step-item" style="animation-delay:${i*0.08}s">
+      <div class="step-num">${i+1}</div>
+      <div class="step-content">
+        <div class="step-desc">${s.d}</div>
+        <div class="step-math">$${s.m}$</div>
+      </div>
+    </li>
+  `).join('');
+
+  return `
+    <div class="example-card" id="ex-${cid}-${num}">
+      <div class="example-header" onclick="toggleExample('ex-${cid}-${num}')">
+        <div class="example-header-left">
+          <span class="example-num">Ex ${num}</span>
+          <div class="example-question">${ex.q}</div>
+        </div>
+        <div class="expand-btn">+</div>
+      </div>
+      <div class="example-body">
+        <ul class="steps-list">${steps}</ul>
+        <div class="answer-box">
+          <span class="answer-label">✓ Answer</span>
+          <span class="answer-val">${ex.ans}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function buildPractice(cid, p, num) {
+  const opts = p.opts.map((opt,i)=>`
+    <button class="practice-opt" onclick="checkAnswer('pq-${cid}-${num}',${i},${p.correct},'${cid}-${num}')">${opt}</button>
+  `).join('');
+
+  return `
+    <div class="practice-card" id="pq-${cid}-${num}">
+      <div class="practice-q">${num}. ${p.q}</div>
+      <div class="practice-options" id="opts-${cid}-${num}">${opts}</div>
+      <div id="result-${cid}-${num}" class="result-msg"></div>
+      <div class="hint-area">
+        <button class="hint-btn" onclick="showHint('h1-${cid}-${num}')">💡 Hint 1</button>
+        <div class="hint-text" id="h1-${cid}-${num}">💡 ${p.hint}</div>
+        <button class="hint-btn" onclick="showHint('h2-${cid}-${num}')" style="margin-top:8px">💡 Hint 2</button>
+        <div class="hint-text" id="h2-${cid}-${num}">💡 ${p.hint2}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ─────────────────────────────────────────────────────
+// INTERACTIONS
+// ─────────────────────────────────────────────────────
+function openChapter(id) {
+  document.getElementById('home-page').style.display = 'none';
+  document.querySelectorAll('.chapter-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('chapter-'+id).classList.add('active');
+  document.querySelectorAll('.chapter-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('sb-'+id).classList.add('active');
+  window.scrollTo(0, 0);
+  // Re-render KaTeX
+  setTimeout(()=>{
+    if (window.renderMathInElement) {
+      renderMathInElement(document.getElementById('chapter-'+id), {
+        delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+        throwOnError:false
+      });
+    }
+  }, 100);
+  // Close sidebar on mobile
+  if (window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+}
+
+function goHome() {
+  document.getElementById('home-page').style.display = 'block';
+  document.querySelectorAll('.chapter-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.chapter-item').forEach(i => i.classList.remove('active'));
+}
+
+function switchTab(chid, tab, btn) {
+  const page = document.getElementById('chapter-'+chid);
+  page.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  page.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  page.querySelector('#tab-'+chid+'-'+tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleExample(id) {
+  document.getElementById(id).classList.toggle('expanded');
+}
+
+function checkAnswer(cardId, selected, correct, key) {
+  const card = document.getElementById(cardId);
+  if (card.dataset.answered) return;
+  card.dataset.answered = '1';
+  const opts = card.querySelectorAll('.practice-opt');
+  opts.forEach((o, i) => {
+    if (i === correct) o.classList.add('correct');
+    else if (i === selected) o.classList.add('wrong');
+    o.style.pointerEvents = 'none';
+  });
+  const result = document.getElementById('result-'+key);
+  if (selected === correct) {
+    result.textContent = '🎉 Correct! Well done.';
+    result.className = 'result-msg correct-msg';
+  } else {
+    result.textContent = '❌ Not quite. Check the hints below!';
+    result.className = 'result-msg wrong-msg';
+  }
+}
+
+function showHint(id) {
+  document.getElementById(id).classList.toggle('shown');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ─────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────
+renderSidebar();
+renderHome();
+renderChapters();
+
+// Initial KaTeX render for home
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(()=>{
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+        throwOnError:false
+      });
+    }
+  }, 300);
+});
+</script>
+</body>
+</html>
